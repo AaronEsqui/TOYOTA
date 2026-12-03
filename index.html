@@ -1824,6 +1824,11 @@ body.presenting .toyota-foda .foda-navigator{display:none}
 </section>
 </div>
 </section>
+
+<script id="toyota-plan-integral-motion">
+(()=>{const root=document.getElementById('plan-integral-final');if(!root||root.dataset.revealReady)return;root.dataset.revealReady='1';const items=[...root.querySelectorAll('.pif-reveal')];if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window)){items.forEach(el=>el.classList.add('pif-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('pif-visible');io.unobserve(entry.target)}}),{threshold:.1,rootMargin:'0px 0px -35px 0px'});items.forEach(el=>io.observe(el));})();
+</script>
+
 <!-- ============ FIN DE LA AMPLIACIÓN FINAL ============ -->
 
 </main>
