@@ -2571,6 +2571,29 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
  .section h2:after,.band-quote:after,.section .eyebrow:before,.band .eyebrow:before,.orbit-core:after{animation:none!important}
 }
 
+
+/* Rumbo estratégico: jerarquía visual y lectura por prioridades */
+#semana-12-toyota .s12-route-intro{max-width:820px;color:#c4cbd4;font-size:clamp(14px,1.4vw,17px);margin:0 0 22px}
+#semana-12-toyota .s12-route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 20px}
+#semana-12-toyota .s12-route-card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:300px;padding:23px 21px;border:1px solid #ffffff20;border-radius:15px;background:linear-gradient(145deg,#1a2029ed,#0d1118f2);transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s}
+#semana-12-toyota .s12-route-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,#eb0a1e,transparent);transform:scaleX(.35);transform-origin:left;transition:transform .4s}
+#semana-12-toyota .s12-route-card:hover{transform:translateY(-7px);border-color:#eb0a1e88;box-shadow:0 20px 42px #0008}
+#semana-12-toyota .s12-route-card:hover:before{transform:scaleX(1)}
+#semana-12-toyota .s12-route-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:24px}
+#semana-12-toyota .s12-route-top span{font-size:36px;line-height:1;font-weight:900;letter-spacing:-.06em;color:#ff526b}
+#semana-12-toyota .s12-route-top i{font-style:normal;font-size:9px;letter-spacing:.15em;color:#aeb6c2;text-align:right}
+#semana-12-toyota .s12-route-card h4{font-size:clamp(18px,1.7vw,22px);line-height:1.2;margin:0 0 12px}
+#semana-12-toyota .s12-route-card>p{font-size:13px;line-height:1.7;color:#c0c6d0;margin:0 0 22px}
+#semana-12-toyota .s12-route-result{margin-top:auto;padding:13px 14px;border-left:2px solid #eb0a1e;background:#ffffff08;border-radius:0 8px 8px 0}
+#semana-12-toyota .s12-route-result b{display:block;color:#ff7b86;font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px}
+#semana-12-toyota .s12-route-result span{display:block;color:#e0e4ea;font-size:12px;line-height:1.55}
+#semana-12-toyota .s12-route-evaluation{display:flex;align-items:flex-start;gap:16px;padding:19px 21px;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(100deg,#eb0a1e17,#ffffff06 55%)}
+#semana-12-toyota .s12-route-evaluation-mark{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#eb0a1e22;color:#ff6978;font-size:22px}
+#semana-12-toyota .s12-route-evaluation b{display:block;font-size:14px;margin:0 0 5px}
+#semana-12-toyota .s12-route-evaluation p{margin:0;color:#c5cbd4;font-size:13px;line-height:1.65}
+@media(max-width:760px){#semana-12-toyota .s12-route-grid{grid-template-columns:1fr}#semana-12-toyota .s12-route-card{min-height:0;padding:20px}#semana-12-toyota .s12-route-top{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){#semana-12-toyota .s12-route-card{transition:none}}
+
 </style>
 <div class="s12-wrap">
 <div class="k">Planeación estratégica · Semana 12</div>
@@ -2690,8 +2713,31 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
   <h3 class="s12-subheading">Panorama estratégico</h3>
   <p><strong>Fortalezas:</strong> sistema de producción eficiente, experiencia industrial, calidad y presencia internacional. <strong>Oportunidades:</strong> movilidad de bajas emisiones, electrificación, baterías y software. <strong>Debilidades:</strong> necesidad de acelerar ciertas capacidades eléctricas y digitales, así como la adaptación de procesos y personal. <strong>Amenazas:</strong> competencia tecnológica y de precios, cambios regulatorios y riesgos en la cadena de suministro.</p>
   <h3 class="s12-subheading">Rumbo estratégico</h3>
-  <p>Se propone fortalecer la transición hacia una movilidad más sostenible, mejorar la eficiencia de producción y desarrollar las competencias tecnológicas del personal. Para lograrlo, se plantean tres líneas de acción: <strong>1)</strong> impulsar la oferta y conocimiento de vehículos eléctricos; <strong>2)</strong> reducir desperdicios mediante herramientas Kaizen y seguimiento de procesos; y <strong>3)</strong> capacitar al personal en baterías, sistemas eléctricos y software.</p>
-  <p><strong>Evaluación:</strong> medir avances con indicadores comerciales, operativos y de capacitación; comparar los resultados con las metas; identificar desviaciones y aplicar acciones correctivas. Así, la propuesta mantiene coherencia con la misión, visión y filosofía de Toyota.</p>
+  <p class="s12-route-intro">La propuesta se concentra en tres prioridades que conectan el diagnóstico de Toyota con acciones concretas y resultados medibles.</p>
+  <div class="s12-route-grid">
+    <article class="s12-route-card">
+      <div class="s12-route-top"><span>01</span><i>PRIORIDAD COMERCIAL</i></div>
+      <h4>Impulsar la movilidad electrificada</h4>
+      <p>Fortalecer la oferta y el conocimiento de los vehículos eléctricos, comunicar sus beneficios y mejorar la experiencia de los clientes mediante información y pruebas de manejo.</p>
+      <div class="s12-route-result"><b>Resultado esperado</b><span>Mayor aceptación y participación de vehículos eléctricos.</span></div>
+    </article>
+    <article class="s12-route-card">
+      <div class="s12-route-top"><span>02</span><i>PRIORIDAD OPERATIVA</i></div>
+      <h4>Elevar la eficiencia de producción</h4>
+      <p>Reducir desperdicios con herramientas Kaizen, revisión de procesos y seguimiento de indicadores para detectar fallas y aprovechar mejor los recursos.</p>
+      <div class="s12-route-result"><b>Resultado esperado</b><span>Procesos más eficientes, menos desperdicio y mejor control de costos.</span></div>
+    </article>
+    <article class="s12-route-card">
+      <div class="s12-route-top"><span>03</span><i>PRIORIDAD ORGANIZACIONAL</i></div>
+      <h4>Desarrollar talento tecnológico</h4>
+      <p>Capacitar al personal en baterías, sistemas eléctricos y software, reforzando sus conocimientos mediante prácticas y evaluaciones.</p>
+      <div class="s12-route-result"><b>Resultado esperado</b><span>Personal preparado para los cambios tecnológicos de la industria.</span></div>
+    </article>
+  </div>
+  <div class="s12-route-evaluation">
+    <div class="s12-route-evaluation-mark">↗</div>
+    <div><b>Seguimiento y evaluación</b><p>Revisar periódicamente los indicadores comerciales, operativos y de capacitación; comparar los avances con las metas; identificar desviaciones y aplicar acciones correctivas para mantener la mejora continua.</p></div>
+  </div>
   <p class="note">Aclaración: la misión, la visión y el Toyota Way se presentan con base en la filosofía corporativa oficial de Toyota. El FODA y las estrategias son un análisis y una propuesta académica elaborados para este proyecto; no representan un plan corporativo oficial de la empresa.</p>
 </div>
 
