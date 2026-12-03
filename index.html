@@ -1656,6 +1656,176 @@ body.presenting .toyota-foda .foda-navigator{display:none}
 (()=>{const root=document.getElementById('objetivos-smart');if(!root)return;const items=[...root.querySelectorAll('.w12-reveal')];if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver'in window)){items.forEach(x=>x.classList.add('w12-visible'));return}const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('w12-visible');io.unobserve(e.target)}}),{threshold:.08});items.forEach(x=>io.observe(x));})();
 </script>
 
+
+<!-- ============ AMPLIACIÓN FINAL · PLANEACIÓN ESTRATÉGICA ============ -->
+<style id="toyota-plan-integral-style">
+#plan-integral-final{--p-red:#eb0a1e;position:relative;isolation:isolate;overflow:hidden;padding:clamp(76px,9vw,130px) 5%;background:radial-gradient(ellipse at 92% 5%,#eb0a1e1c,transparent 38%),linear-gradient(155deg,#080b10,#111720 55%,#080b10);color:#f5f6f8;scroll-margin-top:80px}
+#plan-integral-final:before{content:"STRATEGY";position:absolute;right:-.08em;top:2%;font-size:clamp(90px,19vw,290px);font-weight:900;letter-spacing:-.1em;color:#ffffff06;pointer-events:none;white-space:nowrap}
+#plan-integral-final .pif-wrap{position:relative;max-width:1240px;margin:auto}
+#plan-integral-final .pif-kicker{display:flex;align-items:center;gap:12px;color:#ff6374;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+#plan-integral-final .pif-kicker:before{content:"";width:34px;height:2px;background:var(--p-red);box-shadow:0 0 14px var(--p-red)}
+#plan-integral-final h2{font-size:clamp(38px,6vw,78px);line-height:1.02;letter-spacing:-.06em;margin:18px 0 22px}
+#plan-integral-final h2 em{font-style:normal;color:#ff4056}
+#plan-integral-final h3{font-size:clamp(25px,3.2vw,39px);line-height:1.15;letter-spacing:-.035em;margin:0 0 15px}
+#plan-integral-final h4{font-size:18px;color:#fff;margin:0 0 10px}
+#plan-integral-final p,#plan-integral-final li{color:#c3cbd5;line-height:1.8}
+#plan-integral-final .pif-intro{font-size:clamp(16px,1.7vw,21px);max-width:920px}
+#plan-integral-final .pif-divider{height:1px;background:linear-gradient(90deg,var(--p-red),#ffffff25,transparent);margin:55px 0}
+#plan-integral-final .pif-nav{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 65px;padding:16px 0;border-block:1px solid #ffffff20}
+#plan-integral-final .pif-nav a{padding:9px 13px;border:1px solid #ffffff25;border-radius:4px;color:#e8ebef;font-size:12px;transition:background .25s,border-color .25s,transform .25s}
+#plan-integral-final .pif-nav a:hover{background:#eb0a1e22;border-color:#eb0a1e;transform:translateY(-2px)}
+#plan-integral-final .pif-section{margin:0 0 72px;scroll-margin-top:100px}
+#plan-integral-final .pif-section-head{display:flex;align-items:flex-start;gap:17px;margin-bottom:24px}
+#plan-integral-final .pif-number{display:grid;place-items:center;flex:none;width:48px;height:48px;border:1px solid #eb0a1e80;border-radius:10px;background:#eb0a1e18;color:#ff6677;font-weight:900}
+#plan-integral-final .pif-section-head p{margin:0;color:#9da8b5;font-size:13px}
+#plan-integral-final .pif-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#plan-integral-final .pif-card{position:relative;overflow:hidden;padding:23px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#1a2029,#0c1016);transition:transform .35s,border-color .35s,box-shadow .35s}
+#plan-integral-final .pif-card:hover{transform:translateY(-5px);border-color:#eb0a1e88;box-shadow:0 20px 45px #0007}
+#plan-integral-final .pif-card .pif-label{color:#ff697a;font-size:10px;font-weight:900;letter-spacing:.16em}
+#plan-integral-final .pif-card p{font-size:14px;margin:8px 0 0}
+#plan-integral-final .pif-callout{padding:22px 25px;border-left:3px solid var(--p-red);border-radius:0 12px 12px 0;background:#ffffff08;margin-top:20px}
+#plan-integral-final .pif-callout p{margin:0}
+#plan-integral-final .pif-table-wrap{overflow-x:auto;border:1px solid #ffffff24;border-radius:13px;background:#090d13}
+#plan-integral-final table{width:100%;min-width:780px;border-collapse:collapse;text-align:left}
+#plan-integral-final th{padding:15px 16px;background:#202630;color:#ff7886;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+#plan-integral-final td{padding:15px 16px;border-top:1px solid #ffffff18;color:#c7ced8;font-size:13px;line-height:1.65;vertical-align:top}
+#plan-integral-final td strong{color:#fff}
+#plan-integral-final tbody tr{transition:background .25s}
+#plan-integral-final tbody tr:hover{background:#ffffff08}
+#plan-integral-final .pif-pill{display:inline-block;padding:5px 9px;border:1px solid #ffffff2a;border-radius:100px;color:#e5e9ef;font-size:10px;white-space:nowrap}
+#plan-integral-final .pif-objectives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#plan-integral-final .pif-objective{padding:25px;border:1px solid #ffffff22;border-top:3px solid var(--p-red);border-radius:13px;background:linear-gradient(145deg,#1a2029,#0c1016)}
+#plan-integral-final .pif-objective .pif-index{color:#ff697a;font-size:11px;font-weight:900;letter-spacing:.15em}
+#plan-integral-final .pif-objective .pif-smart{padding-top:12px;margin-top:15px;border-top:1px solid #ffffff1d;font-size:12px;color:#aeb8c5}
+#plan-integral-final .pif-objective .pif-smart strong{color:#fff}
+#plan-integral-final .pif-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#plan-integral-final .pif-phase{padding:19px;border:1px solid #ffffff20;border-left:2px solid var(--p-red);background:#ffffff07;border-radius:0 10px 10px 0}
+#plan-integral-final .pif-phase span{display:block;color:#ff697a;font-size:10px;font-weight:900;letter-spacing:.13em;margin-bottom:8px}
+#plan-integral-final .pif-phase b{color:#fff;display:block;margin-bottom:7px}
+#plan-integral-final .pif-phase p{font-size:13px;margin:0}
+#plan-integral-final .pif-sources{padding:25px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff07}
+#plan-integral-final .pif-sources ol{padding-left:22px;margin:0}
+#plan-integral-final .pif-sources li{font-size:13px;margin:0 0 14px;overflow-wrap:anywhere}
+#plan-integral-final a{color:#b9dfff;text-decoration:underline;text-underline-offset:3px}
+#plan-integral-final a:hover{color:#fff}
+#plan-integral-final .pif-footnote{font-size:11px;color:#929eac;margin-top:20px}
+#plan-integral-final .pif-reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+#plan-integral-final .pif-reveal.pif-visible{opacity:1;transform:none}
+@media(max-width:900px){#plan-integral-final .pif-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#plan-integral-final .pif-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#plan-integral-final .pif-grid,#plan-integral-final .pif-objectives,#plan-integral-final .pif-timeline{grid-template-columns:1fr}#plan-integral-final .pif-nav{margin-bottom:45px}#plan-integral-final .pif-card,#plan-integral-final .pif-objective{padding:19px}}
+@media(prefers-reduced-motion:reduce){#plan-integral-final .pif-card,#plan-integral-final .pif-nav a,#plan-integral-final .pif-reveal{transition:none}#plan-integral-final .pif-reveal{opacity:1;transform:none}}
+</style>
+
+<section id="plan-integral-final" aria-labelledby="pif-title">
+<div class="pif-wrap">
+<div class="pif-kicker">Ampliación final · Planeación estratégica</div>
+<h2 id="pif-title">Del diagnóstico a un <em>plan integral.</em></h2>
+<p class="pif-intro">Este apartado complementa el trabajo anterior sin sustituirlo. Integra el contexto estratégico de Toyota, explica su funcionamiento como sistema, analiza el entorno y añade los objetivos estratégicos cuarto y quinto. Las metas numéricas que aparecen aquí son propuestas académicas del equipo y no deben interpretarse como compromisos oficiales de Toyota Motor Corporation.</p>
+<div class="pif-nav" aria-label="Navegación de la ampliación">
+<a href="#pif-contexto">01 · Contexto</a><a href="#pif-sistema">02 · Sistema</a><a href="#pif-entorno">03 · Entorno</a><a href="#pif-escenarios">04 · Escenarios</a><a href="#pif-objetivos">05 · Objetivos 4 y 5</a><a href="#pif-seguimiento">06 · Evaluación</a><a href="#pif-fuentes">07 · Fuentes APA</a>
+</div>
+
+<section class="pif-section" id="pif-contexto">
+<div class="pif-section-head"><span class="pif-number">01</span><div><h3>Organización de la planeación estratégica</h3><p>Cómo se traduce una dirección de largo plazo en decisiones y actividades coordinadas.</p></div></div>
+<div class="pif-grid">
+<article class="pif-card pif-reveal"><span class="pif-label">NIVEL CORPORATIVO</span><h4>Dirección de largo plazo</h4><p>La alta dirección define el propósito, la visión, las prioridades generales y los criterios para asignar recursos. En Toyota, la estrategia de movilidad y la neutralidad de carbono orientan decisiones de inversión, tecnología y desarrollo de productos.</p></article>
+<article class="pif-card pif-reveal"><span class="pif-label">NIVEL REGIONAL Y DE NEGOCIO</span><h4>Adaptación al mercado</h4><p>Las áreas y regiones ajustan las prioridades a las necesidades de sus clientes, las condiciones económicas, la infraestructura energética y las normas de cada país. Esto permite que la estrategia global tenga aplicación local.</p></article>
+<article class="pif-card pif-reveal"><span class="pif-label">NIVEL OPERATIVO</span><h4>Ejecución y control</h4><p>Las plantas, ingeniería, compras, logística, ventas y recursos humanos convierten las prioridades en proyectos, presupuestos, procesos, capacitación e indicadores. Los resultados se revisan para corregir desviaciones.</p></article>
+</div>
+<div class="pif-callout"><p><strong>Relación entre los niveles:</strong> la dirección establece el rumbo; las áreas lo convierten en planes y recursos; la operación ejecuta y reporta resultados. La información que surge de la operación regresa a la dirección y permite ajustar la planeación.</p></div>
+<p>La planeación debe ser continua. No consiste únicamente en elaborar un documento al inicio del año, sino en revisar las condiciones del mercado, comparar los resultados con las metas y actualizar las acciones cuando sea necesario. Esta forma de trabajo se relaciona con la mejora continua y con la toma de decisiones basada en información.</p>
+</section>
+
+<section class="pif-section" id="pif-sistema">
+<div class="pif-section-head"><span class="pif-number">02</span><div><h3>Toyota como sistema organizacional</h3><p>Entradas, transformación, resultados y retroalimentación.</p></div></div>
+<div class="pif-grid">
+<article class="pif-card pif-reveal"><span class="pif-label">ENTRADAS</span><h4>Recursos e información</h4><p>Materias primas, componentes, energía, capital, personal, conocimiento técnico, tecnología, información de clientes y capacidad de los proveedores.</p></article>
+<article class="pif-card pif-reveal"><span class="pif-label">PROCESOS</span><h4>Transformación coordinada</h4><p>Diseño e ingeniería, compras, fabricación, ensamblaje, inspección de calidad, distribución, comercialización y servicio posventa.</p></article>
+<article class="pif-card pif-reveal"><span class="pif-label">SALIDAS</span><h4>Productos y valor</h4><p>Vehículos, servicios de movilidad, satisfacción del cliente, empleo, resultados económicos y efectos ambientales y sociales.</p></article>
+</div>
+<div class="pif-callout"><p><strong>Retroalimentación y control:</strong> los indicadores de calidad, seguridad, productividad, costos, entregas, ventas y satisfacción permiten identificar problemas. Con esa información se investigan causas, se aplican correcciones y se mejoran los procesos.</p></div>
+<p>El sistema es abierto porque Toyota depende de su relación con clientes, proveedores, distribuidores, gobiernos, comunidades, competidores y condiciones ambientales. Un cambio externo, como una nueva regulación o una interrupción de componentes, puede afectar distintas áreas al mismo tiempo. Por eso, las decisiones deben considerar el efecto que tienen sobre toda la organización y no solamente sobre un departamento.</p>
+</section>
+
+<section class="pif-section" id="pif-entorno">
+<div class="pif-section-head"><span class="pif-number">03</span><div><h3>Análisis del entorno</h3><p>Factores externos que pueden generar oportunidades o riesgos para Toyota.</p></div></div>
+<div class="pif-table-wrap"><table><thead><tr><th>Factor</th><th>Situación del entorno</th><th>Implicación estratégica para Toyota</th></tr></thead><tbody>
+<tr><td><strong>Político y legal</strong></td><td>Las políticas de emisiones, seguridad vehicular, comercio y contenido regional cambian entre países.</td><td>Adaptar productos y procesos a las normas de cada mercado, anticipar cambios regulatorios y mantener cumplimiento.</td></tr>
+<tr><td><strong>Económico</strong></td><td>Las tasas de interés, inflación, tipo de cambio, costo de energía y poder adquisitivo influyen en la demanda y los costos.</td><td>Administrar costos, revisar precios y ofrecer alternativas de movilidad acordes con las posibilidades de los clientes.</td></tr>
+<tr><td><strong>Social</strong></td><td>Los consumidores buscan seguridad, confiabilidad, conectividad, eficiencia y opciones de movilidad adecuadas a su estilo de vida.</td><td>Escuchar al cliente, mejorar la experiencia de uso y desarrollar productos que respondan a las necesidades de cada región.</td></tr>
+<tr><td><strong>Tecnológico</strong></td><td>Avanzan las baterías, los vehículos eléctricos, los sistemas híbridos, el software, la automatización y la conectividad.</td><td>Invertir en investigación, capacidades digitales, desarrollo de baterías y formación técnica del personal.</td></tr>
+<tr><td><strong>Ambiental</strong></td><td>Crece la presión para reducir emisiones, aprovechar recursos y disminuir el impacto de la producción y de los vehículos.</td><td>Impulsar eficiencia energética, economía circular y alternativas de movilidad de menores emisiones.</td></tr>
+<tr><td><strong>Competitivo</strong></td><td>Fabricantes tradicionales y nuevos participantes compiten en precio, autonomía, tecnología, diseño y velocidad de innovación.</td><td>Diferenciarse mediante calidad, seguridad, eficiencia, servicio y soluciones adecuadas a los mercados.</td></tr>
+</tbody></table></div>
+<p class="pif-footnote">Análisis académico del entorno. Las condiciones descritas son factores de planeación y no predicciones sobre el comportamiento futuro del mercado.</p>
+</section>
+
+<section class="pif-section" id="pif-escenarios">
+<div class="pif-section-head"><span class="pif-number">04</span><div><h3>Escenarios estratégicos</h3><p>Posibles condiciones futuras para preparar decisiones, sin asumir que una sola ocurrirá.</p></div></div>
+<div class="pif-grid">
+<article class="pif-card pif-reveal"><span class="pif-label">ESCENARIO 1 · TRANSICIÓN GRADUAL</span><h4>Demanda diversa</h4><p>Los vehículos híbridos mantienen relevancia mientras la infraestructura de carga y la demanda de eléctricos avanzan a ritmos distintos entre regiones. Toyota puede responder con distintas tecnologías y adaptar su oferta a cada mercado.</p></article>
+<article class="pif-card pif-reveal"><span class="pif-label">ESCENARIO 2 · ELECTRIFICACIÓN ACELERADA</span><h4>Mayor adopción BEV</h4><p>La infraestructura, las baterías y las preferencias del consumidor favorecen un crecimiento más rápido de los vehículos eléctricos. La empresa necesitaría acelerar innovación, capacidad productiva, software, capacitación y disponibilidad de componentes.</p></article>
+<article class="pif-card pif-reveal"><span class="pif-label">ESCENARIO 3 · ALTA INCERTIDUMBRE</span><h4>Costos y suministro variables</h4><p>Los cambios regulatorios, el costo de energía o las interrupciones de proveedores elevan la incertidumbre. La respuesta sería fortalecer la gestión de riesgos, diversificar fuentes críticas, controlar costos y mantener flexibilidad operativa.</p></article>
+</div>
+<div class="pif-callout"><p><strong>Lectura estratégica:</strong> la estrategia multivía de Toyota reconoce que las condiciones energéticas, la infraestructura y las necesidades de los clientes no son iguales en todos los mercados. La empresa plantea distintas alternativas de movilidad y utiliza análisis de escenarios para revisar la resiliencia de sus decisiones.</p></div>
+</section>
+
+<section class="pif-section" id="pif-objetivos">
+<div class="pif-section-head"><span class="pif-number">05</span><div><h3>Objetivos estratégicos cuarto y quinto</h3><p>Se incorporan dos objetivos SMART adicionales para completar los cinco solicitados en el proyecto.</p></div></div>
+<div class="pif-objectives">
+<article class="pif-objective pif-reveal"><span class="pif-index">OBJETIVO 04 · CADENA DE SUMINISTRO</span><h4>Fortalecer la continuidad de los proveedores</h4><p>Reducir en 15% las horas de interrupción de producción atribuibles a retrasos de proveedores críticos, en un periodo de 12 meses, tomando como referencia la medición de los primeros dos meses.</p><p><strong>Relación con el diagnóstico:</strong> responde a la amenaza de interrupciones y costos variables de suministro, y aprovecha la capacidad organizacional de Toyota para coordinar proveedores y procesos.</p><div class="pif-smart"><strong>Medición:</strong> horas de paro por retrasos de proveedores. <strong>Responsables:</strong> Compras, Cadena de Suministro y Operaciones. <strong>Plazo:</strong> 12 meses.</div></article>
+<article class="pif-objective pif-reveal"><span class="pif-index">OBJETIVO 05 · SOSTENIBILIDAD OPERATIVA</span><h4>Mejorar la eficiencia energética de las plantas</h4><p>Reducir en 8% el consumo de energía por vehículo producido en las plantas seleccionadas, en un periodo de 18 meses, comparado con la línea base de los primeros tres meses.</p><p><strong>Relación con el diagnóstico:</strong> aprovecha la oportunidad de tecnologías más eficientes y responde a la presión ambiental y al costo de la energía.</p><div class="pif-smart"><strong>Medición:</strong> kWh consumidos por vehículo producido. <strong>Responsables:</strong> Operaciones de Planta, Ingeniería y Sustentabilidad. <strong>Plazo:</strong> 18 meses.</div></article>
+</div>
+<div class="pif-divider"></div>
+<h4>Plan de acción y tiempos estimados</h4>
+<div class="pif-table-wrap"><table><thead><tr><th>Objetivo</th><th>Acciones principales</th><th>Tiempo estimado</th><th>Responsables propuestos</th></tr></thead><tbody>
+<tr><td><strong>01 · Participación BEV</strong></td><td>Promover pruebas de manejo y comunicación sobre modelos BEV; capacitar distribuidores para explicar autonomía, carga y costos de uso.</td><td>Meses 1–12</td><td>Dirección Comercial y distribuidores.</td></tr>
+<tr><td><strong>02 · Desperdicio</strong></td><td>Medir mermas por línea; identificar causas y aplicar proyectos Kaizen, reutilización y controles de proceso.</td><td>Meses 1–12</td><td>Operaciones y Producción.</td></tr>
+<tr><td><strong>03 · Capacitación</strong></td><td>Impartir formación sobre baterías, sistemas eléctricos y software; evaluar conocimientos mediante prácticas.</td><td>Meses 1–12</td><td>Recursos Humanos e Ingeniería.</td></tr>
+<tr><td><strong>04 · Proveedores</strong></td><td>Identificar componentes y proveedores críticos; crear planes de continuidad y alternativas de suministro; realizar revisiones periódicas de riesgo.</td><td>Meses 1–12</td><td>Compras y Cadena de Suministro.</td></tr>
+<tr><td><strong>05 · Energía</strong></td><td>Medir consumo por vehículo; realizar auditorías energéticas; implementar mantenimiento y mejoras de eficiencia en plantas seleccionadas.</td><td>Meses 1–18</td><td>Operaciones de Planta, Ingeniería y Sustentabilidad.</td></tr>
+</tbody></table></div>
+<p class="pif-footnote">Los objetivos 01, 02 y 03 conservan las metas de la sección anterior de esta página. Los objetivos 04 y 05 son propuestas nuevas del equipo. Las cinco metas son académicas y deben revisarse con datos reales antes de considerarse compromisos operativos.</p>
+</section>
+
+<section class="pif-section" id="pif-seguimiento">
+<div class="pif-section-head"><span class="pif-number">06</span><div><h3>Seguimiento, evaluación y acciones correctivas</h3><p>Indicadores para revisar el avance y decidir qué hacer cuando existan desviaciones.</p></div></div>
+<div class="pif-table-wrap"><table><thead><tr><th>Objetivo</th><th>Indicador</th><th>Meta académica</th><th>Frecuencia</th><th>Responsable</th></tr></thead><tbody>
+<tr><td><strong>01 · Comercial</strong></td><td>Participación BEV en ventas Toyota y Lexus.</td><td>De 2.3% a 3.0% en 12 meses.</td><td>Mensual</td><td>Dirección Comercial.</td></tr>
+<tr><td><strong>02 · Operativo</strong></td><td>Porcentaje de desperdicio de materiales frente a línea base.</td><td>Reducir 10% en 12 meses.</td><td>Mensual</td><td>Operaciones y Producción.</td></tr>
+<tr><td><strong>03 · Personas</strong></td><td>Porcentaje de personal objetivo que completa y acredita la capacitación.</td><td>Al menos 90% en 12 meses.</td><td>Trimestral</td><td>Recursos Humanos y líderes técnicos.</td></tr>
+<tr><td><strong>04 · Suministro</strong></td><td>Horas de paro de producción por retrasos de proveedores críticos.</td><td>Reducir 15% en 12 meses.</td><td>Mensual</td><td>Compras y Cadena de Suministro.</td></tr>
+<tr><td><strong>05 · Energía</strong></td><td>kWh consumidos por vehículo producido en plantas seleccionadas.</td><td>Reducir 8% en 18 meses.</td><td>Mensual</td><td>Operaciones de Planta e Ingeniería.</td></tr>
+</tbody></table></div>
+<div class="pif-divider"></div>
+<h4>Procedimiento de evaluación</h4>
+<div class="pif-timeline">
+<div class="pif-phase"><span>PASO 01</span><b>Definir</b><p>Precisar el objetivo, su alcance y el área responsable.</p></div>
+<div class="pif-phase"><span>PASO 02</span><b>Medir</b><p>Registrar la línea base y recopilar los datos del periodo.</p></div>
+<div class="pif-phase"><span>PASO 03</span><b>Comparar</b><p>Contrastar el resultado real con la meta y el plazo.</p></div>
+<div class="pif-phase"><span>PASO 04</span><b>Analizar</b><p>Identificar la causa de la diferencia y su impacto.</p></div>
+<div class="pif-phase"><span>PASO 05</span><b>Corregir</b><p>Asignar acciones, recursos y responsables con fecha.</p></div>
+<div class="pif-phase"><span>PASO 06</span><b>Verificar</b><p>Comprobar si la acción resolvió el problema.</p></div>
+<div class="pif-phase"><span>PASO 07</span><b>Estandarizar</b><p>Conservar las prácticas eficaces y compartir aprendizajes.</p></div>
+<div class="pif-phase"><span>PASO 08</span><b>Actualizar</b><p>Ajustar el plan si cambian las condiciones del entorno.</p></div>
+</div>
+<div class="pif-callout"><p><strong>Ejemplos de acciones correctivas:</strong> si las ventas BEV quedan por debajo de la meta, analizar demanda, precio, disponibilidad e información al cliente; si aumenta el desperdicio, revisar paros, materiales y causas de defectos; si no se alcanza la capacitación, reprogramar sesiones y reforzar prácticas; si hay interrupciones de proveedores, activar alternativas y planes de continuidad; si el consumo energético no baja, auditar equipos, horarios y procesos de mayor consumo.</p></div>
+<p>La evaluación debe realizarse con información verificable y responsables definidos. Si una meta no se cumple, primero se identifica la causa antes de cambiar el objetivo. Las acciones correctivas pueden incluir capacitación, ajustes de procesos, mantenimiento, coordinación con proveedores, reasignación de recursos o modificación del calendario. Después se vuelve a medir para comprobar si la solución funcionó.</p>
+</section>
+
+<section class="pif-section" id="pif-fuentes">
+<div class="pif-section-head"><span class="pif-number">07</span><div><h3>Referencias bibliográficas</h3><p>Fuentes corporativas consultadas para fundamentar el análisis.</p></div></div>
+<div class="pif-sources"><ol>
+<li>Toyota Motor Corporation. (2025). <em>Integrated Report 2025 (Revised Edition)</em>. <a href="https://global.toyota/pages/global_toyota/ir/library/annual/2025_001_integrated_en.pdf" target="_blank" rel="noopener noreferrer">https://global.toyota/pages/global_toyota/ir/library/annual/2025_001_integrated_en.pdf</a></li>
+<li>Toyota Motor Corporation. (s. f.). <em>Toyota Philosophy</em>. <a href="https://global.toyota/en/company/vision-and-philosophy/toyota-philosophy/" target="_blank" rel="noopener noreferrer">https://global.toyota/en/company/vision-and-philosophy/toyota-philosophy/</a></li>
+<li>Toyota Motor Corporation. (s. f.). <em>Environmental initiatives</em>. <a href="https://global.toyota/en/sustainability/esg/environmental/" target="_blank" rel="noopener noreferrer">https://global.toyota/en/sustainability/esg/environmental/</a></li>
+</ol></div>
+<p class="pif-footnote">Nota: el análisis del entorno, los escenarios, los objetivos, los indicadores, los porcentajes y los plazos de esta ampliación son elaboración académica del equipo. Las fuentes corporativas se utilizan para contextualizar la estrategia y las prioridades públicas de Toyota; no validan las metas propuestas como objetivos oficiales de la compañía.</p>
+</section>
+</div>
+</section>
+<!-- ============ FIN DE LA AMPLIACIÓN FINAL ============ -->
+
 </main>
 
 
