@@ -2511,13 +2511,39 @@ targets.forEach(el=>observer.observe(el));
 @media(prefers-reduced-motion:reduce){#semana-12-toyota *,#semana-12-toyota *:before,#semana-12-toyota *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}#semana-12-toyota.s12-motion-enabled .s12-reveal,#semana-12-toyota.s12-motion-enabled .s12-stagger>*{opacity:1;transform:none}}
 @media(max-width:850px){#semana-12-toyota .grid{grid-template-columns:1fr}#semana-12-toyota .steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){#semana-12-toyota .steps{grid-template-columns:1fr}}
+
+/* Cierre editorial: identidad Toyota */
+#semana-12-toyota .s12-finale{isolation:isolate;position:relative;padding:clamp(24px,4vw,48px);border:1px solid #ffffff24;border-radius:22px;background:radial-gradient(ellipse at 92% 4%,#eb1c1e25,transparent 36%),linear-gradient(135deg,#151c25 0%,#0c1118 55%,#171016 100%);box-shadow:0 28px 90px #0008;overflow:hidden}
+#semana-12-toyota .s12-finale:after{content:"TOYOTA";position:absolute;z-index:-1;right:-.03em;top:-.28em;font-size:clamp(90px,19vw,230px);font-weight:900;letter-spacing:-.09em;color:#ffffff06;line-height:1;pointer-events:none}
+#semana-12-toyota .s12-finale-kicker{display:flex;align-items:center;gap:11px;color:#ff7b86;font-size:11px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+#semana-12-toyota .s12-finale-kicker span{width:30px;height:2px;background:var(--red);box-shadow:0 0 16px #eb1c1e;animation:s12-kicker-glow 2.4s ease-in-out infinite}
+#semana-12-toyota .s12-finale-title{max-width:850px;font-size:clamp(30px,5.2vw,62px);line-height:1.02;letter-spacing:-.055em;margin:20px 0 14px}
+#semana-12-toyota .s12-finale-lead{max-width:760px;color:#d3d9e2;font-size:clamp(16px,1.8vw,20px);margin-bottom:32px}
+#semana-12-toyota .s12-finale .grid{gap:16px}
+#semana-12-toyota .s12-finale .card{background:linear-gradient(145deg,#202832eF,#10151cF2);border-color:#ffffff20;backdrop-filter:blur(8px);min-height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .4s}
+#semana-12-toyota .s12-finale .card:hover{transform:translateY(-9px) scale(1.012);border-color:#ff526b;box-shadow:0 22px 50px #0009,0 0 28px #eb1c1e20}
+#semana-12-toyota .s12-finale .card h3{font-size:clamp(20px,2vw,26px)}
+#semana-12-toyota .s12-finale .card .num{color:#ff7b86}
+#semana-12-toyota .s12-subheading{margin-top:38px;padding-top:20px;border-top:1px solid #ffffff20;font-size:clamp(21px,2.5vw,29px)}
+#semana-12-toyota .s12-finale .note{border-left-color:#ff526b;background:#ffffff09}
+#semana-12-toyota.s12-motion-enabled .s12-finale .s12-finale-kicker,
+#semana-12-toyota.s12-motion-enabled .s12-finale .s12-finale-title,
+#semana-12-toyota.s12-motion-enabled .s12-finale .s12-finale-lead{animation:s12-finale-rise .9s cubic-bezier(.2,.8,.2,1) both}
+#semana-12-toyota.s12-motion-enabled .s12-finale .s12-finale-title{animation-delay:.12s}
+#semana-12-toyota.s12-motion-enabled .s12-finale .s12-finale-lead{animation-delay:.22s}
+#semana-12-toyota.s12-motion-enabled .s12-finale .grid .card{animation:s12-card-float 7s ease-in-out infinite;animation-delay:calc(var(--s12-index,0)*-.7s)}
+@keyframes s12-finale-rise{from{opacity:0;transform:translateY(24px);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+@keyframes s12-card-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes s12-kicker-glow{0%,100%{opacity:.65;box-shadow:0 0 8px #eb1c1e66}50%{opacity:1;box-shadow:0 0 20px #eb1c1e}}
+@media(prefers-reduced-motion:reduce){#semana-12-toyota .s12-finale *{animation:none!important}}
+@media(max-width:520px){#semana-12-toyota .s12-finale{padding:22px 17px}#semana-12-toyota .s12-finale-kicker{font-size:9px;letter-spacing:.16em}}
 </style>
 <div class="s12-wrap">
 <div class="k">Planeación estratégica · Semana 12</div>
 <h2 id="s12-title">Objetivos y monitoreo<br>de resultados</h2>
 <p class="sub">Versión integrada: reúne el diagnóstico FODA, los objetivos SMART, el plan de acción y los últimos temas del material de clase sobre seguimiento, comparación de resultados, desviaciones y mejora continua.</p>
 <div class="panel s12-reveal s12-new-info" style="margin-top:24px">
-  <div class="num">INFORMACIÓN NUEVA · PROPÓSITO DE LA ACTIVIDAD</div>
+  
   <h3>Propuesta de planeación estratégica</h3>
   <p>La actividad consiste en desarrollar una propuesta de planeación estratégica utilizando como referencia una empresa real o ficticia, dando continuidad a la empresa trabajada en las actividades anteriores.</p>
   <p><strong>Empresa seleccionada: Toyota Motor Corporation (empresa real).</strong> Se retoma Toyota como caso de estudio para mantener la continuidad del proyecto y aplicar los conocimientos desarrollados previamente. A partir de su contexto, filosofía y situación estratégica, se presenta un diagnóstico, se establecen objetivos, se proponen acciones y se definen mecanismos para dar seguimiento a los resultados.</p>
@@ -2597,10 +2623,10 @@ targets.forEach(el=>observer.observe(el));
 <p class="note">Nota metodológica: los porcentajes, plazos y cifras del ejemplo de seguimiento son propuestas académicas e ilustrativas, no resultados oficiales de Toyota.</p>
 
 <div class="rule"></div>
-<div class="panel s12-reveal s12-new-info" style="margin-top:22px">
-  <div class="num">INFORMACIÓN NUEVA · RESUMEN EJECUTIVO</div>
-  <h3>Identidad corporativa y propuesta estratégica de Toyota</h3>
-  <p><strong>Este apartado resume la identidad oficial de Toyota y conecta su filosofía con el análisis y la propuesta estratégica desarrollados en esta presentación.</strong></p>
+<div class="panel s12-reveal s12-new-info s12-finale" style="margin-top:22px">
+  <div class="s12-finale-kicker"><span></span> TOYOTA · IDENTIDAD Y DIRECCIÓN ESTRATÉGICA</div>
+  <h3 class="s12-finale-title">El propósito de Toyota y su camino hacia el futuro</h3>
+  <p class="s12-finale-lead">Una visión de movilidad para todos, guiada por la mejora continua, la innovación y el respeto por las personas.</p>
   <div class="grid">
     <article class="card">
       <div class="num">MISIÓN OFICIAL</div>
@@ -2627,9 +2653,9 @@ targets.forEach(el=>observer.observe(el));
     <article class="card"><div class="num">CALIDAD Y SEGURIDAD</div><p>Ofrecer productos confiables y colocar la seguridad de clientes y colaboradores como prioridad.</p></article>
     <article class="card"><div class="num">INTEGRIDAD Y TRABAJO EN EQUIPO</div><p>Actuar con responsabilidad, transparencia y cooperación con clientes, socios y comunidades.</p></article>
   </div>
-  <h3>Resumen del análisis estratégico</h3>
+  <h3 class="s12-subheading">Panorama estratégico</h3>
   <p><strong>Fortalezas:</strong> sistema de producción eficiente, experiencia industrial, calidad y presencia internacional. <strong>Oportunidades:</strong> movilidad de bajas emisiones, electrificación, baterías y software. <strong>Debilidades:</strong> necesidad de acelerar ciertas capacidades eléctricas y digitales, así como la adaptación de procesos y personal. <strong>Amenazas:</strong> competencia tecnológica y de precios, cambios regulatorios y riesgos en la cadena de suministro.</p>
-  <h3>Propuesta estratégica resumida</h3>
+  <h3 class="s12-subheading">Rumbo estratégico</h3>
   <p>Se propone fortalecer la transición hacia una movilidad más sostenible, mejorar la eficiencia de producción y desarrollar las competencias tecnológicas del personal. Para lograrlo, se plantean tres líneas de acción: <strong>1)</strong> impulsar la oferta y conocimiento de vehículos eléctricos; <strong>2)</strong> reducir desperdicios mediante herramientas Kaizen y seguimiento de procesos; y <strong>3)</strong> capacitar al personal en baterías, sistemas eléctricos y software.</p>
   <p><strong>Evaluación:</strong> medir avances con indicadores comerciales, operativos y de capacitación; comparar los resultados con las metas; identificar desviaciones y aplicar acciones correctivas. Así, la propuesta mantiene coherencia con la misión, visión y filosofía de Toyota.</p>
   <p class="note">Aclaración: la misión, la visión y el Toyota Way se presentan con base en la filosofía corporativa oficial de Toyota. El FODA y las estrategias son un análisis y una propuesta académica elaborados para este proyecto; no representan un plan corporativo oficial de la empresa.</p>
