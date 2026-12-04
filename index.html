@@ -576,6 +576,25 @@ body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
 @keyframes heroTitleIn{from{opacity:0;transform:translateY(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){body:before,.section:before{animation:none!important}.title-motion-enabled h1,.title-motion-enabled h2,.title-motion-enabled h3,.title-motion-enabled h4,.title-motion-enabled .stitle,.title-motion-enabled .band-quote,.title-motion-enabled .s12-finale-title{opacity:1;transform:none;filter:none;transition:none}.title-motion-enabled h2:after,.title-motion-enabled .stitle:after{transform:scaleX(1);transition:none}}
 
+
+/* V19 · Tráfico luminoso ambiental en movimiento */
+.traffic-lights{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;contain:paint;opacity:.9}
+.traffic-lights .traffic-pass{position:absolute;left:0;top:var(--lane,28%);width:clamp(220px,42vw,680px);height:2px;transform:translate3d(-125%,0,0) rotate(var(--angle,-5deg)) scale(var(--scale,1));transform-origin:center;opacity:0;filter:blur(.6px);background:linear-gradient(90deg,transparent 0%,#ffffff00 28%,#ffffff35 40%,#fff 48%,#ff344b 51%,#eb0a1eaa 58%,#eb0a1e00 100%);box-shadow:0 0 7px #fff,0 0 18px #fff9,0 0 38px #eb0a1eaa,0 0 76px #eb0a1e66;animation:trafficRush var(--speed,3.8s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) infinite}
+.traffic-lights .traffic-pass:before,.traffic-lights .traffic-pass:after{content:"";position:absolute;top:50%;width:clamp(9px,1.2vw,17px);height:clamp(9px,1.2vw,17px);border-radius:50%;transform:translateY(-50%);background:#fff;box-shadow:0 0 9px 4px #fff,0 0 24px 10px #dceaff,0 0 50px 17px #eb0a1e55}
+.traffic-lights .traffic-pass:before{left:43%}
+.traffic-lights .traffic-pass:after{left:48%;width:5px;height:5px;background:#ff344b;box-shadow:0 0 12px 5px #eb0a1e,0 0 34px 12px #eb0a1e99}
+@keyframes trafficRush{0%{transform:translate3d(-130%,0,0) rotate(var(--angle,-5deg)) scale(var(--scale,1));opacity:0}8%{opacity:var(--strength,.72)}22%{opacity:var(--strength,.72)}48%{opacity:0}100%{transform:translate3d(260%,0,0) rotate(var(--angle,-5deg)) scale(var(--scale,1));opacity:0}}
+.section,.band,.footer,.hero{position:relative}
+.section>.traffic-lights,.band>.traffic-lights,.footer>.traffic-lights,.hero>.traffic-lights{z-index:1}
+.section>.wrap,.band>.band-inner,.footer>*:not(.traffic-lights):not(.tire-smoke),.hero>.hero-inner,.hero>.scroll-cue,.hero>.hero-grid,.hero>.road-light-pass{position:relative}
+.section>.wrap,.band>.band-inner,.footer>*:not(.traffic-lights):not(.tire-smoke){z-index:2}
+.hero>.hero-inner,.hero>.scroll-cue{z-index:3}
+.hero>.hero-grid{z-index:-2}
+.hero>.road-light-pass{z-index:1}
+.section>.traffic-lights,.band>.traffic-lights,.footer>.traffic-lights{mix-blend-mode:screen;opacity:.68}
+@media(max-width:650px){.traffic-lights .traffic-pass{width:82vw;height:2px;filter:blur(.8px)}.traffic-lights .traffic-pass:before{width:8px;height:8px}.traffic-lights .traffic-pass:after{width:4px;height:4px}}
+@media(prefers-reduced-motion:reduce){.traffic-lights{display:none!important}}
+
 </style>
 <style id="cap5-styles">#capitulo5{scroll-margin-top:90px}#capitulo5 table{min-width:690px;margin:22px 0 35px;background:#0c1018;border:1px solid #ffffff22;border-radius:12px;overflow:hidden}#capitulo5 th,#capitulo5 td{padding:16px 18px;border-bottom:1px solid #ffffff24;vertical-align:top;line-height:1.5}#capitulo5 th{color:#fff;background:#a30b21}#capitulo5 td:first-child{font-weight:700;color:#fff;width:32%}#capitulo5 .tile{background:#10151d;border:1px solid #ffffff20;border-radius:15px;padding:25px}#capitulo5 .tile:hover{transform:translateY(-4px);border-color:#eb0a1e}#capitulo5 .strategy-hero{margin-bottom:55px}</style><style id="cap5-motion">
 #capitulo5{position:relative;isolation:isolate;overflow:hidden}
@@ -2906,5 +2925,21 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
  headings.forEach(el=>observer.observe(el));
 })();
 </script>
+
+<script>
+(()=> {
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const areas=document.querySelectorAll('.hero,.section,.band,.footer');
+ areas.forEach((area,index)=>{
+   if(area.querySelector(':scope > .traffic-lights'))return;
+   const layer=document.createElement('div');layer.className='traffic-lights';layer.setAttribute('aria-hidden','true');
+   const lanes=[{top:'19%',speed:'3.1s',delay:'-.8s',angle:'-7deg',scale:'.82',strength:'.48'},{top:'38%',speed:'4.2s',delay:'-2.7s',angle:'-3deg',scale:'1.08',strength:'.72'},{top:'62%',speed:'3.5s',delay:'-1.6s',angle:'-5deg',scale:'.94',strength:'.62'},{top:'81%',speed:'4.8s',delay:'-3.5s',angle:'-2deg',scale:'1.2',strength:'.42'}];
+   lanes.forEach((lane,i)=>{const streak=document.createElement('span');streak.className='traffic-pass';Object.entries(lane).forEach(([key,value])=>streak.style.setProperty('--'+({top:'lane'}[key]||key),value));layer.appendChild(streak)});
+   area.insertBefore(layer,area.firstChild);
+ });
+})();
+</script>
+
 </body>
 </html>
