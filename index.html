@@ -2707,6 +2707,26 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
 #semana-12-toyota .s12-route-evaluation-mark{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#eb0a1e22;color:#ff6978;font-size:22px}
 #semana-12-toyota .s12-route-evaluation b{display:block;font-size:14px;margin:0 0 5px}
 #semana-12-toyota .s12-route-evaluation p{margin:0;color:#c5cbd4;font-size:13px;line-height:1.65}
+/* Metas cuantificables para el seguimiento estratégico */
+#semana-12-toyota .s12-goals{margin:22px 0 26px}
+#semana-12-toyota .s12-goals-heading{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:15px}
+#semana-12-toyota .s12-goals-heading h4{margin:0;color:#fff;font-size:clamp(18px,2vw,23px)}
+#semana-12-toyota .s12-goals-heading span{color:#ff6878;font-size:9px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+#semana-12-toyota .s12-goal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#semana-12-toyota .s12-goal-card{position:relative;overflow:hidden;padding:19px;border:1px solid #ffffff20;border-radius:13px;background:linear-gradient(145deg,#171d26,#0d1118)}
+#semana-12-toyota .s12-goal-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,#eb0a1e,transparent)}
+#semana-12-toyota .s12-goal-category{color:#aeb6c2;font-size:9px;letter-spacing:.13em;font-weight:800}
+#semana-12-toyota .s12-goal-value{display:block;margin:10px 0 5px;color:#fff;font-size:clamp(30px,3.5vw,42px);font-weight:900;letter-spacing:-.06em;line-height:1}
+#semana-12-toyota .s12-goal-card h5{margin:8px 0;color:#f4f5f7;font-size:14px}
+#semana-12-toyota .s12-goal-card p{margin:0;color:#b8c0ca;font-size:11px;line-height:1.6}
+#semana-12-toyota .s12-goal-meter{height:5px;margin:14px 0 9px;overflow:hidden;border-radius:10px;background:#ffffff18}
+#semana-12-toyota .s12-goal-meter span{display:block;height:100%;width:var(--goal);border-radius:10px;background:linear-gradient(90deg,#a90d25,#ff526b);box-shadow:0 0 12px #eb0a1e88}
+#semana-12-toyota .s12-goal-foot{color:#ff8b98!important;font-size:9px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#semana-12-toyota .s12-evaluation-method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 24px;padding:16px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff06}
+#semana-12-toyota .s12-evaluation-method b{display:block;color:#f3f5f7;font-size:11px;margin-bottom:5px}
+#semana-12-toyota .s12-evaluation-method span{display:block;color:#aeb8c4;font-size:10px;line-height:1.55}
+@media(max-width:760px){#semana-12-toyota .s12-goal-grid{grid-template-columns:1fr}#semana-12-toyota .s12-evaluation-method{grid-template-columns:1fr}#semana-12-toyota .s12-goals-heading{align-items:flex-start;flex-direction:column}}
+
 @media(max-width:760px){#semana-12-toyota .s12-route-grid{grid-template-columns:1fr}#semana-12-toyota .s12-route-card{min-height:0;padding:20px}#semana-12-toyota .s12-route-top{margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){#semana-12-toyota .s12-route-card{transition:none}}
 
@@ -2873,6 +2893,41 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
     <div class="s12-route-evaluation-mark">↗</div>
     <div><b>Seguimiento y evaluación</b><p>Revisar periódicamente los indicadores comerciales, operativos y de capacitación; comparar los avances con las metas; identificar desviaciones y aplicar acciones correctivas para mantener la mejora continua.</p></div>
   </div>
+
+  <section class="s12-goals" aria-labelledby="s12-goals-title">
+    <div class="s12-goals-heading"><h4 id="s12-goals-title">Metas e indicadores de evaluación</h4><span>Objetivos propuestos · periodo de 12 meses</span></div>
+    <div class="s12-goal-grid">
+      <article class="s12-goal-card">
+        <span class="s12-goal-category">01 · PRIORIDAD COMERCIAL</span>
+        <strong class="s12-goal-value">+15%</strong>
+        <h5>Impulsar la movilidad electrificada</h5>
+        <p>Incrementar 15% las ventas o participación de vehículos electrificados respecto a la línea base del primer mes.</p>
+        <div class="s12-goal-meter" aria-label="Meta de incremento del 15 por ciento"><span style="--goal:15%"></span></div>
+        <span class="s12-goal-foot">Meta anual de crecimiento</span>
+      </article>
+      <article class="s12-goal-card">
+        <span class="s12-goal-category">02 · PRIORIDAD OPERATIVA</span>
+        <strong class="s12-goal-value">−10%</strong>
+        <h5>Reducir desperdicios de producción</h5>
+        <p>Disminuir 10% los desperdicios por unidad producida mediante Kaizen y revisión continua de procesos.</p>
+        <div class="s12-goal-meter" aria-label="Meta de reducción del 10 por ciento"><span style="--goal:10%"></span></div>
+        <span class="s12-goal-foot">Meta anual de reducción</span>
+      </article>
+      <article class="s12-goal-card">
+        <span class="s12-goal-category">03 · PRIORIDAD ORGANIZACIONAL</span>
+        <strong class="s12-goal-value">90%</strong>
+        <h5>Capacitar al personal</h5>
+        <p>Lograr que al menos 90% del personal considerado complete la capacitación en tecnologías eléctricas, baterías y software.</p>
+        <div class="s12-goal-meter" aria-label="Meta de capacitación del 90 por ciento"><span style="--goal:90%"></span></div>
+        <span class="s12-goal-foot">Meta anual de cumplimiento</span>
+      </article>
+    </div>
+    <div class="s12-evaluation-method">
+      <div><b>Frecuencia de revisión</b><span>Seguimiento mensual y evaluación formal al cierre de cada trimestre.</span></div>
+      <div><b>Medición y evidencia</b><span>Reportes de ventas, registros de desperdicio por unidad y listas de capacitación aprobada.</span></div>
+      <div><b>Acciones correctivas</b><span>Si el avance queda por debajo de la meta trimestral, analizar causas, asignar responsables y ajustar el plan de acción.</span></div>
+    </div>
+  </section>
   <p class="note">Aclaración: la misión, la visión y el Toyota Way se presentan con base en la filosofía corporativa oficial de Toyota. El FODA y las estrategias son un análisis y una propuesta académica elaborados para este proyecto; no representan un plan corporativo oficial de la empresa.</p>
 </div>
 
