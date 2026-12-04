@@ -2892,5 +2892,19 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
 })();
 </script>
 
+<script>
+(()=> {
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ document.body.classList.add('title-motion-enabled');
+ const headings=[...document.querySelectorAll('h1,h2,h3,h4,.stitle,.band-quote,.s12-finale-title')];
+ headings.forEach((el,i)=>el.style.setProperty('--title-delay',Math.min(i%4,3)*55+'ms'));
+ if(!('IntersectionObserver'in window)){headings.forEach(el=>el.classList.add('title-motion-in'));return}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('title-motion-in');observer.unobserve(entry.target)}
+ }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ headings.forEach(el=>observer.observe(el));
+})();
+</script>
 </body>
 </html>
