@@ -2552,8 +2552,18 @@ targets.forEach(el=>observer.observe(el));
 #semana-12-toyota{background:#0b1015;color:#f1f5f8;padding:clamp(24px,5vw,72px);font-family:inherit}
 #semana-12-toyota *{box-sizing:border-box}#semana-12-toyota .s12-wrap{max-width:1200px;margin:auto}
 #semana-12-toyota .k{color:#eb1c24;font-size:.78rem;letter-spacing:.2em;font-weight:800;text-transform:uppercase}
-#semana-12-toyota .s12-new-info{border:2px solid #eb1c24!important;border-left:6px solid #eb1c24!important;background:linear-gradient(135deg,rgba(235,28,36,.16),rgba(235,28,36,.045))!important;box-shadow:0 0 0 1px rgba(235,28,36,.18),0 12px 34px rgba(235,28,36,.12)}
+#semana-12-toyota .s12-new-info{position:relative;isolation:isolate;overflow:hidden;border:2px solid #eb1c24!important;border-left:6px solid #eb1c24!important;background:linear-gradient(135deg,rgba(235,28,36,.16),rgba(235,28,36,.045))!important;box-shadow:0 0 0 1px rgba(235,28,36,.18),0 12px 34px rgba(235,28,36,.12)}
 #semana-12-toyota .s12-new-info .num{color:#ff454b!important}
+/* Luces de vehículos al fondo del bloque de nueva información */
+#semana-12-toyota .s12-new-info>.traffic-lights{position:absolute;inset:0;z-index:0;opacity:.82;mix-blend-mode:screen;overflow:hidden;pointer-events:none;contain:paint}
+#semana-12-toyota .s12-new-info>.traffic-lights .traffic-pass{position:absolute;left:0;top:var(--lane,28%);width:clamp(220px,42vw,680px);height:2px;transform:translate3d(-130%,0,0) rotate(var(--angle,-5deg)) scale(var(--scale,1));transform-origin:center;opacity:0;filter:blur(.7px);background:linear-gradient(90deg,transparent 0%,#ffffff00 28%,#ffffff35 40%,#fff 48%,#ff344b 51%,#eb0a1eaa 58%,#eb0a1e00 100%);box-shadow:0 0 7px #fff,0 0 18px #fff9,0 0 38px #eb0a1eaa,0 0 76px #eb0a1e66;animation:trafficRush var(--speed,3.8s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) infinite}
+#semana-12-toyota .s12-new-info>.traffic-lights .traffic-pass:before,#semana-12-toyota .s12-new-info>.traffic-lights .traffic-pass:after{content:"";position:absolute;top:50%;width:clamp(9px,1.2vw,17px);height:clamp(9px,1.2vw,17px);border-radius:50%;transform:translateY(-50%);background:#fff;box-shadow:0 0 9px 4px #fff,0 0 24px 10px #dceaff,0 0 50px 17px #eb0a1e55}
+#semana-12-toyota .s12-new-info>.traffic-lights .traffic-pass:before{left:43%}
+#semana-12-toyota .s12-new-info>.traffic-lights .traffic-pass:after{left:48%;width:5px;height:5px;background:#ff344b;box-shadow:0 0 12px 5px #eb0a1e,0 0 34px 12px #eb0a1e99}
+#semana-12-toyota .s12-new-info>:not(.traffic-lights){position:relative;z-index:1}
+@media(max-width:650px){#semana-12-toyota .s12-new-info>.traffic-lights .traffic-pass{width:82vw}}
+@media(prefers-reduced-motion:reduce){#semana-12-toyota .s12-new-info>.traffic-lights{display:none!important}}
+
 #semana-12-toyota .s12-new-info h3{color:#fff;text-decoration:underline;text-decoration-color:#eb1c24;text-decoration-thickness:2px;text-underline-offset:7px}
 #semana-12-toyota h2{font-size:clamp(2rem,5vw,4rem);line-height:1.04;margin:.45em 0;text-transform:uppercase}
 #semana-12-toyota .sub,#semana-12-toyota p,#semana-12-toyota li{color:#aebdc9;line-height:1.7}
@@ -2930,6 +2940,14 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
 (()=> {
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce)return;
+
+ const newInfo=document.querySelector('#semana-12-toyota .s12-new-info');
+ if(newInfo&&!newInfo.querySelector(':scope > .traffic-lights')){
+   const layer=document.createElement('div');layer.className='traffic-lights';layer.setAttribute('aria-hidden','true');
+   const lanes=[{top:'16%',speed:'2.9s',delay:'-.6s',angle:'-7deg',scale:'.9',strength:'.52'},{top:'34%',speed:'3.6s',delay:'-2.1s',angle:'-3deg',scale:'1.12',strength:'.72'},{top:'57%',speed:'3.1s',delay:'-1.3s',angle:'-5deg',scale:'1',strength:'.62'},{top:'79%',speed:'4s',delay:'-3s',angle:'-2deg',scale:'1.2',strength:'.46'}];
+   lanes.forEach(lane=>{const streak=document.createElement('span');streak.className='traffic-pass';Object.entries(lane).forEach(([key,value])=>streak.style.setProperty('--'+({top:'lane'}[key]||key),value));layer.appendChild(streak)});
+   newInfo.insertBefore(layer,newInfo.firstChild);
+ }
  const areas=document.querySelectorAll('.hero,.section,.band,.footer');
  areas.forEach((area,index)=>{
    if(area.querySelector(':scope > .traffic-lights'))return;
