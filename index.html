@@ -175,18 +175,22 @@ background-size:cover;background-position:center,center 55%,center 55%,center}
 .photo-credit{font-size:11px;color:#b7bcc7;padding:9px 8%;background:#0c1016;border-top:1px solid #ffffff18}
 
 
-/* ============ TOYOTA FINAL VISUAL STRIP ============ */
-.s12-visual-strip{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin:30px 0 38px}
-.s12-visual-card{position:relative;min-width:0;height:245px;margin:0;overflow:hidden;border:1px solid #ffffff24;border-radius:13px;background:#10141a;isolation:isolate}
-.s12-visual-card:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,#05070df0);z-index:1}
-.s12-visual-card img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.86)}
-.s12-visual-card:hover img{transform:scale(1.07);filter:saturate(1.08)}
-.s12-visual-card figcaption{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:grid;gap:4px;text-shadow:0 2px 12px #000}
-.s12-visual-card figcaption span{font-size:10px;font-weight:800;letter-spacing:.2em;color:#ff6978}
-.s12-visual-card figcaption b{font-size:17px;line-height:1.2}
-@media(max-width:760px){.s12-visual-strip{grid-template-columns:1fr 1fr}.s12-visual-wide{grid-column:1/-1}.s12-visual-card{height:190px}.s12-visual-wide{height:220px}}
-@media(max-width:420px){.s12-visual-strip{grid-template-columns:1fr}.s12-visual-wide{grid-column:auto}.s12-visual-card,.s12-visual-wide{height:205px}}
-@media(prefers-reduced-motion:reduce){.s12-visual-card img{transition:none}}
+/* ============ TOYOTA FINAL EDITORIAL IMAGES ============ */
+.s12-image-story{display:grid;grid-template-columns:1.12fr .88fr;align-items:stretch;gap:clamp(20px,4vw,42px);margin:34px 0 42px;overflow:hidden;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(120deg,#171c24,#0c1016);box-shadow:0 18px 48px #0004}
+.s12-image-story-reverse{grid-template-columns:.88fr 1.12fr}
+.s12-image-story-reverse .s12-story-image{order:2}
+.s12-story-image{min-height:260px;overflow:hidden;position:relative}
+.s12-story-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#090d1470)}
+.s12-image-story-reverse .s12-story-image:after{background:linear-gradient(270deg,transparent,#090d1470)}
+.s12-story-image img{width:100%;height:100%;min-height:260px;display:block;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(.88)}
+.s12-image-story:hover .s12-story-image img{transform:scale(1.045);filter:saturate(1.08)}
+.s12-story-copy{align-self:center;padding:28px clamp(20px,3vw,38px) 28px 0}
+.s12-image-story-reverse .s12-story-copy{padding:28px 0 28px clamp(20px,3vw,38px)}
+.s12-story-label{font-size:10px;font-weight:800;letter-spacing:.2em;color:#ff6978}
+.s12-story-copy h4{font-size:clamp(20px,2.5vw,30px);line-height:1.15;letter-spacing:-.035em;margin:12px 0}
+.s12-story-copy p{color:#c3cbd5;margin:0;line-height:1.75}
+@media(max-width:680px){.s12-image-story,.s12-image-story-reverse{grid-template-columns:1fr;gap:0;margin:26px 0 32px}.s12-image-story-reverse .s12-story-image{order:0}.s12-story-image,.s12-story-image img{min-height:205px;height:205px}.s12-story-image:after,.s12-image-story-reverse .s12-story-image:after{background:linear-gradient(0deg,#090d14aa,transparent 55%)}.s12-story-copy,.s12-image-story-reverse .s12-story-copy{padding:20px 22px 24px}}
+@media(prefers-reduced-motion:reduce){.s12-story-image img{transition:none}}
 
 /* ============ FACTORY EXPERIENCE ============ */
 .fx{margin-top:56px;border:1px solid #ffffff22;border-radius:24px;overflow:hidden;background:#07090d;box-shadow:0 30px 100px #000a,0 0 70px #eb0a1e14}
@@ -2713,20 +2717,7 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
   <div class="s12-finale-kicker"><span></span> TOYOTA · IDENTIDAD Y DIRECCIÓN ESTRATÉGICA</div>
   <h3 class="s12-finale-title">El propósito de Toyota y su camino hacia el futuro</h3>
   <p class="s12-finale-lead">Una visión de movilidad para todos, guiada por la mejora continua, la innovación y el respeto por las personas.</p>
-  <div class="s12-visual-strip" aria-label="Imágenes de Toyota: movilidad, deportividad e innovación">
-    <figure class="s12-visual-card s12-visual-wide">
-      <img src="https://brand.toyota.com/content/dam/brandhub/guidelines/sonic/three-column/BHUB_Sonic_Intro_02_2x-min.jpg" alt="Gama de vehículos Toyota y soluciones de movilidad" loading="lazy">
-      <figcaption><span>01 / MOVILIDAD</span><b>Movilidad para todos</b></figcaption>
-    </figure>
-    <figure class="s12-visual-card">
-      <img src="https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/gallery_slide/public/images/car-reviews/first-drives/legacy/1a_toyota-gazoo-range-3.jpg?itok=B6GZF37f" alt="Modelos deportivos Toyota Gazoo Racing" loading="lazy">
-      <figcaption><span>02 / INGENIERÍA</span><b>Innovación y desempeño</b></figcaption>
-    </figure>
-    <figure class="s12-visual-card">
-      <img src="https://scene7.toyota.eu/is/image/toyotaeurope/Open-door_TM-social_SUV_Banner?fit=fit%2C1&fmt=png-alpha&op_usm=1.75%2C0.3%2C2%2C0&qlt=80&resMode=sharp2&ts=0&wid=1600" alt="Vehículos SUV de Toyota" loading="lazy">
-      <figcaption><span>03 / FUTURO</span><b>Diseño para nuevos caminos</b></figcaption>
-    </figure>
-  </div>
+
   <div class="grid">
     <article class="card">
       <div class="num">MISIÓN OFICIAL</div>
@@ -2744,6 +2735,10 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
       <p>Es la forma de trabajar y crear valor de Toyota. Integra tecnología, productos, conocimiento y alianzas para responder a las necesidades de las personas y la sociedad.</p>
     </article>
   </div>
+  <div class="s12-image-story">
+    <div class="s12-story-image"><img src="https://brand.toyota.com/content/dam/brandhub/guidelines/sonic/three-column/BHUB_Sonic_Intro_02_2x-min.jpg" alt="Vehículos Toyota que representan distintas alternativas de movilidad" loading="lazy"></div>
+    <div class="s12-story-copy"><span class="s12-story-label">MOVILIDAD PARA TODOS</span><h4>La movilidad como parte de la vida cotidiana</h4><p>La misión y visión de Toyota se reflejan en el desarrollo de distintas alternativas de transporte. La intención es responder a necesidades diversas y ampliar las posibilidades de movilidad de las personas.</p></div>
+  </div>
   <h3>Valores y principios destacados</h3>
   <div class="grid">
     <article class="card"><div class="num">KAIZEN</div><p>Mejora continua: buscar todos los días una manera mejor de hacer las cosas.</p></article>
@@ -2753,6 +2748,10 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
     <article class="card"><div class="num">CALIDAD Y SEGURIDAD</div><p>Ofrecer productos confiables y colocar la seguridad de clientes y colaboradores como prioridad.</p></article>
     <article class="card"><div class="num">INTEGRIDAD Y TRABAJO EN EQUIPO</div><p>Actuar con responsabilidad, transparencia y cooperación con clientes, socios y comunidades.</p></article>
   </div>
+  <div class="s12-image-story s12-image-story-reverse">
+    <div class="s12-story-image"><img src="https://www.autocar.co.uk/sites/autocar.co.uk/files/styles/gallery_slide/public/images/car-reviews/first-drives/legacy/1a_toyota-gazoo-range-3.jpg?itok=B6GZF37f" alt="Gama de vehículos deportivos Toyota Gazoo Racing" loading="lazy"></div>
+    <div class="s12-story-copy"><span class="s12-story-label">INNOVACIÓN Y DESEMPEÑO</span><h4>Una filosofía que se convierte en acción</h4><p>Principios como Kaizen, el reto y la búsqueda de calidad impulsan el aprendizaje constante. Esta cultura se expresa tanto en los procesos de trabajo como en el desarrollo y perfeccionamiento de los vehículos.</p></div>
+  </div>
   <h3 class="s12-subheading">Panorama estratégico</h3>
   <p class="s12-foda-intro">El diagnóstico reúne los factores internos y externos que influyen en la posición actual de Toyota y en sus decisiones de futuro.</p>
   <div class="s12-foda-grid" aria-label="Factores del análisis FODA">
@@ -2760,6 +2759,10 @@ h2[data-reveal],.section h2,.band-quote{ text-wrap:balance}
     <article class="s12-foda-card s12-foda-opportunity"><div class="s12-foda-head"><span>O</span><div><small>FACTOR EXTERNO</small><h4>Oportunidades</h4></div></div><p>Movilidad de bajas emisiones, electrificación, baterías y desarrollo de software.</p></article>
     <article class="s12-foda-card s12-foda-weakness"><div class="s12-foda-head"><span>D</span><div><small>FACTOR INTERNO</small><h4>Debilidades</h4></div></div><p>Necesidad de acelerar ciertas capacidades eléctricas y digitales, así como la adaptación de procesos y personal.</p></article>
     <article class="s12-foda-card s12-foda-threat"><div class="s12-foda-head"><span>A</span><div><small>FACTOR EXTERNO</small><h4>Amenazas</h4></div></div><p>Competencia tecnológica y de precios, cambios regulatorios y riesgos en la cadena de suministro.</p></article>
+  </div>
+  <div class="s12-image-story">
+    <div class="s12-story-image"><img src="https://scene7.toyota.eu/is/image/toyotaeurope/Open-door_TM-social_SUV_Banner?fit=fit%2C1&fmt=png-alpha&op_usm=1.75%2C0.3%2C2%2C0&qlt=80&resMode=sharp2&ts=0&wid=1600" alt="SUV Toyota como ejemplo de diversidad de productos" loading="lazy"></div>
+    <div class="s12-story-copy"><span class="s12-story-label">DEL DIAGNÓSTICO A LA ESTRATEGIA</span><h4>Responder a un mercado que está cambiando</h4><p>La diversidad de modelos y tecnologías muestra el reto de atender distintos usos y preferencias. El análisis FODA permite reconocer dónde Toyota tiene ventajas y qué capacidades necesita fortalecer para competir en el futuro.</p></div>
   </div>
   <h3 class="s12-subheading">Rumbo estratégico</h3>
   <p class="s12-route-intro">La propuesta se concentra en tres prioridades que conectan el diagnóstico de Toyota con acciones concretas y resultados medibles.</p>
